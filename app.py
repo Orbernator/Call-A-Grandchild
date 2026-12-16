@@ -14,6 +14,7 @@ client = NtfyClient(topic="JSON CONFIG!")
 # This will be removed in a later update
 grandchild_name = "Name Here!"
 grandchild_gender = "0"
+grandparent_name = "Grandparent"
 #The Actual Stuff
 
 if grandchild_gender == "0":
@@ -23,11 +24,6 @@ elif grandchild_gender == "1":
 elif grandchild_gender == "2":
     grandchild_gender = "Granddaughter"
 
-
-
-def submit_to_grandchild(severity):
-    issue = entry.get()
-    client.send(f"Hey, {grandchild_name}. Help is required with {issue}, and it has been classed as a level {severity}. Please contact them soon! - CAG")
 
 class CallAGrandchild(ctk.CTk):
     def __init__(self):
@@ -43,7 +39,7 @@ class CallAGrandchild(ctk.CTk):
         # Greeting
         self.greeting = ctk.CTkLabel(
             self,
-            text="Hello, Grandparent.",
+            text=f"Hello, {grandparent_name}.",
             font=ctk.CTkFont(size=27, weight="normal"),
             text_color="#ffffff",
             anchor="w"
@@ -53,7 +49,7 @@ class CallAGrandchild(ctk.CTk):
         # Issue description
         self.label_2 = ctk.CTkLabel(
             self,
-            text="Enter your issues here.",
+            text="Enter your issue here.",
             font=ctk.CTkFont(size=11),
             text_color="#ffffff",
             anchor="sw"
@@ -75,7 +71,7 @@ class CallAGrandchild(ctk.CTk):
         # Question label
         self.label_4 = ctk.CTkLabel(
             self,
-            text="What can your grandchild do for you?",
+            text=f"What can your {grandchild_gender}, {grandchild_name} help you with?",
             font=ctk.CTkFont(size=16),
             text_color="#ffffff",
             anchor="w"
@@ -116,9 +112,19 @@ class CallAGrandchild(ctk.CTk):
             text="Submit",
             text_color="#ffffff",
             fg_color="#6366f1",
-            hover_color="#4f46e5"
+            hover_color="#4f46e5",
+            command=self.submit,
         )
         self.Send.place(x=330, y=551)
+
+    def submit(self):
+        # Retrieve entered information
+        issue = self.problem_entry.get("1.0", "end-1c").strip()
+        severity = self.severity_entry.get()
+        client.send(
+            f"Hey, {grandchild_name}. Help is required with the issue: {issue}, and it has been classed as a level {severity} severity. Please contact them soon! - CAG")
+        quit()
+
 
 app = CallAGrandchild()
 app.mainloop()
