@@ -8,13 +8,13 @@ import customtkinter as ctk
 #Vars
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
-client = NtfyClient(topic="JSON CONFIG!")
+client = NtfyClient(topic="cag-alerts")
 
 #SET THESE BEFORE COMPILING!
 # This will be removed in a later update
-grandchild_name = "Name Here!"
+grandchild_name = "John Smith"
 grandchild_gender = "0"
-grandparent_name = "Grandparent"
+grandparent_name = "Jean Smith"
 #The Actual Stuff
 
 if grandchild_gender == "0":
@@ -123,6 +123,7 @@ class CallAGrandchild(ctk.CTk):
         severity = self.severity_entry.get()
         client.send(
             f"Hey, {grandchild_name}. Help is required with the issue: {issue}, and it has been classed as a level {severity} severity. Please contact them soon! - CAG")
+        self.destroy()
         quit()
 
 
